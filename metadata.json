@@ -1,0 +1,6 @@
+{
+  "name": "FakeShop",
+  "description": "Responsive React product catalog powered dynamically by the FakeStore REST API with search, category and rating filters, sorting, product detail pages, and a persistent shopping bag.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
