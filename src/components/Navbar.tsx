@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { useTheme } from '../context/ThemeContext';
 import { formatCategoryLabel } from '../services/productService';
+import { ElectricLogo } from './ElectricLogo';
 
 interface NavbarProps {
   categories: string[];
@@ -26,13 +27,14 @@ export function Navbar({ categories, activeCategory, onSelectCategory }: NavbarP
   return (
     <header className="sticky top-0 z-30 border-b border-zinc-200/80 bg-white/80 backdrop-blur-md transition-colors duration-200 dark:border-zinc-800/80 dark:bg-zinc-950/75">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
-        {/* Zone 1: Brand wordmark */}
+        {/* Zone 1: Electric white brand logo */}
         <Link
           to="/"
           onClick={() => onSelectCategory('all')}
-          className="font-display shrink-0 whitespace-nowrap text-xl font-bold tracking-tight text-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zinc-900 dark:text-white dark:focus-visible:outline-zinc-100"
+          aria-label="LuxShop Home"
+          className="shrink-0 whitespace-nowrap rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red-500"
         >
-          LuxShop
+          <ElectricLogo label="LuxShop" size="md" />
         </Link>
 
         {/* Zone 2: Clean single-line navigation links */}

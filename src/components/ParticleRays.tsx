@@ -241,10 +241,10 @@ export function ParticleRays({
 
       // Update active ripples
       const maxRippleRadius = Math.hypot(width, height) * 0.95;
-      const speedPxPerSec = 420 * rippleSpeed;
+      const speedPxPerSec = 420 * Math.max(0, rippleSpeed);
       for (let i = ripples.length - 1; i >= 0; i -= 1) {
         const rip = ripples[i];
-        const ageSec = (now - rip.bornAt) * 0.001;
+        const ageSec = Math.max(0, (now - rip.bornAt) * 0.001);
         rip.radius = ageSec * speedPxPerSec;
         if (rip.radius > maxRippleRadius || ageSec > 3.6) {
           ripples.splice(i, 1);
@@ -321,6 +321,9 @@ export function ParticleRays({
 
       // Draw expanding ripple rings
       for (const rip of ripples) {
+        if (rip.radius <= 0) {
+          continue;
+        }
         const progress = rip.radius / maxRippleRadius;
         const ringAlpha = Math.max(0, (1 - progress) * 0.28 * rip.strength * opacity);
         if (ringAlpha <= 0.004) {
@@ -382,7 +385,10 @@ export function ParticleRays({
           0.95,
           (p.baseAlpha * twinkle + sparkleBoost * 0.7 + rippleBoost * 0.65) * opacity,
         );
-        const radius = p.size * (1 + sparkleBoost * 0.9 + rippleBoost * 0.75);
+        const radius = Math.max(
+          0.1,
+          p.size * (1 + sparkleBoost * 0.9 + rippleBoost * 0.75),
+        );
 
         // Soft outer halo for bright particles
         if (sparkleBoost > 0.12 || rippleBoost > 0.12 || p.size > 2.3) {

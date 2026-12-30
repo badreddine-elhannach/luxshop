@@ -1,8 +1,10 @@
 import { ChevronDown, RotateCcw } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { CategoryFilter } from '../components/CategoryFilter';
+import { FlexCarousel } from '../components/FlexCarousel';
 import { ProductList } from '../components/ProductList';
 import { SearchBar } from '../components/SearchBar';
+import { TechText } from '../components/TechText';
 import { useFetch } from '../hooks/useFetch';
 import {
   formatCategoryLabel,
@@ -82,23 +84,28 @@ export function CatalogPage({
 
   return (
     <main className="mx-auto max-w-7xl px-4 pt-10 pb-12 sm:px-6 lg:px-8">
-      {/* Compact Editorial Header */}
-      <section className="mb-8 flex flex-col justify-between gap-4 border-b border-zinc-200/80 pb-6 md:flex-row md:items-end dark:border-zinc-800/80">
-        <div className="max-w-2xl">
-          <h1 className="font-display text-3xl font-bold tracking-tight text-balance text-zinc-950 sm:text-4xl dark:text-white">
-            {selectedCategory === 'all'
+      {/* Centered Editorial Tech Header */}
+      <section className="mb-10 flex flex-col items-center justify-center gap-3 border-b border-zinc-200/80 pb-8 text-center dark:border-zinc-800/80">
+        <TechText
+          text={
+            selectedCategory === 'all'
               ? 'LuxShop Collection'
-              : formatCategoryLabel(selectedCategory)}
-          </h1>
-          <p className="mt-2 text-sm text-zinc-600 sm:text-[15px] dark:text-zinc-400">
-            Browse curated apparel, jewelry, and electronics updated live in our storefront catalog.
-          </p>
-        </div>
+              : formatCategoryLabel(selectedCategory)
+          }
+          fontSize={72}
+          fontWeight={700}
+          letterSpacing={-1.5}
+          revealRadius={112}
+        />
+
+        <p className="max-w-xl text-sm text-zinc-600 sm:text-[15px] dark:text-zinc-400">
+          Browse curated apparel, jewelry, and electronics updated live in our storefront catalog.
+        </p>
 
         {!loading && !error && (
           <p
             aria-live="polite"
-            className="shrink-0 whitespace-nowrap text-sm tabular-nums text-zinc-500 dark:text-zinc-400"
+            className="text-sm tabular-nums text-zinc-500 dark:text-zinc-400"
           >
             Showing{' '}
             <span className="font-semibold text-zinc-900 dark:text-white">
@@ -112,6 +119,11 @@ export function CatalogPage({
           </p>
         )}
       </section>
+
+      {/* Featured Flex Carousel */}
+      {!loading && !error && products.length >= 3 && (
+        <FlexCarousel products={products} />
+      )}
 
       {/* Filter & Sort Toolbar */}
       <section

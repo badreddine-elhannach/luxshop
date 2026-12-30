@@ -13,6 +13,8 @@ import {
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { FocusLens } from '../components/FocusLens';
+import { HoloMosaic } from '../components/HoloMosaic';
 import { ProductCard } from '../components/ProductCard';
 import { RatingStars } from '../components/RatingStars';
 import { useCart } from '../context/CartContext';
@@ -161,24 +163,30 @@ export function ProductDetailPage() {
 
       {/* Two-Column Product Showcase */}
       <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
-        {/* Image Frame */}
-        <div className="flex aspect-square items-center justify-center overflow-hidden rounded-2xl border border-zinc-200/70 bg-transparent p-10 sm:p-14 lg:sticky lg:top-24 lg:col-span-6 dark:border-white/10">
-          {imageError ? (
-            <div className="flex flex-col items-center gap-3 text-center text-zinc-400">
-              <Package className="h-14 w-14" aria-hidden="true" />
-              <span className="text-sm font-medium text-zinc-500">
-                Image unavailable
-              </span>
-            </div>
-          ) : (
-            <img
-              src={product.image}
-              alt={product.title}
-              referrerPolicy="no-referrer"
-              onError={() => setImageError(true)}
-              className="h-full w-full rounded-xl object-contain mix-blend-multiply dark:mix-blend-normal"
-            />
-          )}
+        {/* Image Frame with Focus Lens & Red Holo Mosaic */}
+        <div className="relative flex aspect-square items-center justify-center overflow-hidden rounded-2xl border border-red-500/25 bg-transparent lg:sticky lg:top-24 lg:col-span-6 dark:border-red-400/25">
+          <HoloMosaic seed={product.id} isHovered={false} />
+          <div className="relative z-10 flex h-full w-full items-center justify-center">
+            {imageError ? (
+              <div className="flex flex-col items-center gap-3 p-10 text-center text-zinc-400">
+                <Package className="h-14 w-14" aria-hidden="true" />
+                <span className="text-sm font-medium text-zinc-500">
+                  Image unavailable
+                </span>
+              </div>
+            ) : (
+              <FocusLens
+                src={product.image}
+                alt={product.title}
+                lensSize={180}
+                zoom={2.4}
+                paddingClassName="p-10 sm:p-14"
+                loading="eager"
+                onError={() => setImageError(true)}
+                imgClassName="h-full w-full rounded-xl object-contain mix-blend-multiply dark:mix-blend-normal"
+              />
+            )}
+          </div>
         </div>
 
         {/* Contiguous Purchase Module */}
